@@ -15,6 +15,7 @@ Edit `playlists.json`. List as many targets as you want:
   ]
 }
 ```
+> I am a donor on the [patreon](https://www.patreon.com/sawfin). Please check her work out, she does amazing stuff.
 
 - `name` *(required)*: top-level folder this target's videos land in.
 - `url` *(required)*: any URL yt-dlp accepts (single video, playlist, or a channel `/playlists` page).
