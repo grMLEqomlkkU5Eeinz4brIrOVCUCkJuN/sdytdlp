@@ -1,0 +1,34 @@
+services:
+  ytdlp:
+    build: .
+    image: sdytdlp
+    container_name: sdytdlp
+    restart: unless-stopped          # keep the scheduler alive across reboots
+    volumes:
+      - ./playlists.json:/config/playlists.json:ro
+      - ./downloads:/downloads
+    environment:
+      # --- scheduling -------------------------------------------------------
+      # Leave empty to run once and exit. Set to re-download on an interval
+      # (bare seconds, or suffixed: 30s / 15m / 6h / 1d) for automatic updates.
+      INTERVAL: 6h
+
+      # --- download tuning --------------------------------------------------
+      CONCURRENCY: 4
+      USE_ARCHIVE: "true"            # skip already-downloaded videos on reruns
+      # FORMAT: "bv*[ext=mp4]+ba*[ext=m4a]/bestvideo+bestaudio/best"
+      # SUB_LANGS: "en,en-US"
+
+      # --- rate limiting & backoff (uncomment to enable) --------------------
+      # LIMIT_RATE: "4.2M"           # cap download speed
+      # THROTTLED_RATE: "100K"       # re-extract if speed drops below this
+      # RETRIES: "10"                # or "infinite"
+      # FRAGMENT_RETRIES: "10"
+      # EXTRACTOR_RETRIES: "3"
+      # FILE_ACCESS_RETRIES: "3"
+      # RETRY_SLEEP: "exp=1:120"     # backoff: linear=START:END:STEP or exp=START:END:BASE
+      # SLEEP_INTERVAL: "5"          # min seconds before each video download
+      # MAX_SLEEP_INTERVAL: "30"     # randomised up to this, paired with SLEEP_INTERVAL
+      # SLEEP_REQUESTS: "1"          # seconds between extraction requests
+      # SLEEP_SUBTITLES: "1"
+      # EXTRA_ARGS: ""               # any extra raw yt-dlp flags

@@ -1,0 +1,17 @@
+{
+  "downloads": [
+    {
+      "name": "SawFinMath",
+      "url": "https://www.youtube.com/@SawFinMath/playlists"
+    },
+    {
+      "name": "ExampleSinglePlaylist",
+      "url": "https://www.youtube.com/playlist?list=PLxxxxxxxxxxxxxxxx"
+    },
+    {
+      "name": "ExampleAudioOnly",
+      "url": "https://www.youtube.com/playlist?list=PLyyyyyyyyyyyyyyyy",
+      "format": "ba*[ext=m4a]/bestaudio"
+    }
+  ]
+}
